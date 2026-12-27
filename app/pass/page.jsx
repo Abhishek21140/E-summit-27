@@ -1,13 +1,18 @@
-"use client";
-
-import Particle from "@/components/particle";
 import PassCard from "../../components/ui/TicketCard";
-import Link from "next/link";
+import HoverLink from "@/components/ui/HoverLink";
+import { pageMeta } from "@/lib/seo";
 import "./pass.css";
+
+export const metadata = pageMeta({
+  title: "Passes | E-Summit'27 IIT BHU",
+  description: "Silver, Gold and Diamond passes for E-Summit'27 at IIT (BHU) Varanasi, March 2027. Compare what each pass includes and book yours.",
+  path: "/pass",
+});
 
 export default function PassPage() {
   return (
     <div>
+      <h1 className="sr-only">E-Summit&apos;27 Passes</h1>
       <div className="absolute inset-0 -z-10">
   
       </div>
@@ -66,9 +71,9 @@ export default function PassPage() {
         />
       </div>
       <div className="flex justify-center">
-        <Link href="/payment" className="inline-block text-center">
-          <button className="pass-button">Get Pass</button>
-        </Link>
+        <HoverLink href="/payment" className="pass-button text-center">
+          Get Pass
+        </HoverLink>
       </div>
     </div>
   );

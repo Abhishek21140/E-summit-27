@@ -1,16 +1,14 @@
 import React, { FunctionComponent } from "react";
 import { Metadata } from "next";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "../../components/ui/tabs";
+import { pageMeta } from "@/lib/seo";
 import { book_data } from "./book_data";
 import BookCard from "../../components/BookCard";
 
-export const metadata: Metadata = {
-  referrer: "origin-when-cross-origin",
-  title: {
-    default: "Book Recommendations | E-Summit'27 IIT BHU",
-    template: "%s | Book Recommendations | E-Summit'27 IIT BHU",
-  },
-};
+export const metadata: Metadata = pageMeta({
+  title: "Book Recommendations | E-Summit'27 IIT BHU",
+  description: "Books on entrepreneurship and life recommended by E-Cell, IIT (BHU) Varanasi, with reader reviews.",
+  path: "/recommendations",
+});
 
 const RecommendationsPage: FunctionComponent = () => {
   return (

@@ -85,9 +85,7 @@
 //   );
 // }
 
-import { cn } from "@/lib/utils";
-import { fontSans } from "@/lib/fonts";
-import { Toaster } from "@/components/ui/toaster";
+import LazyToaster from "@/components/ui/LazyToaster";
 import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
 import "./globals.css";
@@ -100,10 +98,7 @@ export function ClientLayout({ children }: { children: React.ReactNode }) {
 	return (
 		<html lang="en">
 			<body
-				className={cn(
-					"min-h-screen font-sans antialiased relative",
-					fontSans.variable,
-				)}
+				className="min-h-screen font-sans antialiased relative"
 			>
 				<Providers>
 					<BackgroundWrapper />
@@ -112,7 +107,7 @@ export function ClientLayout({ children }: { children: React.ReactNode }) {
 					<Navbar />
 					<main className="flex-1 relative z-10">{children}</main>
 					<Footer />
-					<Toaster />
+					<LazyToaster />
 				</Providers>
 			</body>
 		</html>

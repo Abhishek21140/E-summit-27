@@ -1,10 +1,15 @@
-"use client";
 import * as React from "react";
-import { Button } from "@/components/ui/button";
-import Link from "next/link";
-import Image from "next/image";
+import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
+import Image from "@/components/ui/Pic";
 import { Card, CardContent } from "@/components/ui/card";
 import InteractiveBackground from "@/components/InteractiveBackground";
+export const metadata: Metadata = pageMeta({
+  title: "Merchandise | E-Summit'27 IIT BHU",
+  description: "Official E-Summit merchandise from E-Cell, IIT (BHU) Varanasi. The E-Summit'27 collection will be revealed soon.",
+  path: "/merch",
+});
+
 export default function CardWithForm() {
   // return (
   //   <div className="flex justify-center mt-44">
@@ -38,15 +43,16 @@ export default function CardWithForm() {
         </div>
 
         <div className="flex justify-center w-full mb-24">
-          <Card className="w-[95%] sm:w-[90%] md:w-[85%] lg:w-[75%] bg-transparent border border-white/30 rounded-2xl overflow-hidden backdrop-blur-sm shadow-2xl">
+          <Card className="w-[95%] sm:w-[90%] md:w-[85%] lg:w-[75%] bg-transparent border border-white/30 rounded-2xl overflow-hidden shadow-2xl">
             <CardContent className="p-4 sm:p-6">
              <div className="w-full flex justify-center">
                 <Image
-                  unoptimized
                   src="/images/merch.jpeg"
+                  widths={[384, 640, 828, 1200, 1920]}
+                  sizes="(min-width: 1024px) 72vw, 88vw"
                   alt="Official E-Summit '26 Merchandise"
                   width={1600}
-                  height={800}
+                  height={794}
                   className="w-full max-w-[1200px] h-auto object-contain rounded-lg"
                   priority
                 />

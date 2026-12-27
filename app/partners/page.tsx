@@ -1,5 +1,6 @@
 import React, { FunctionComponent } from "react";
 import { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import PartnerCard from "@/components/PartnerCard";
 import {
   titleSponsor,
@@ -28,13 +29,11 @@ import {
   aiInterviewPartner
 } from "./partner_data";
 
-export const metadata: Metadata = {
-  referrer: "origin-when-cross-origin",
-  title: {
-    default: "Partners | E-Summit'27 IIT BHU",
-    template: "%s | Partners | E-Summit'27 IIT BHU",
-  },
-};
+export const metadata: Metadata = pageMeta({
+  title: "Partners | E-Summit'27 IIT BHU",
+  description: "The companies, funds and organisations that partner with E-Summit, the annual startup summit of IIT (BHU) Varanasi.",
+  path: "/partners",
+});
 
 interface OwnProps {}
 type Props = OwnProps;
@@ -43,6 +42,7 @@ const page: FunctionComponent<Props> = () => {
   return (
     <section className="w-full min-h-screen">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 sm:pt-24 md:pt-28 pb-12">
+        <h1 className="sr-only">E-Summit&apos;27 Partners</h1>
         
         {/* Title Partners Section */}
         {titleSponsor && titleSponsor.length > 0 && (
@@ -206,7 +206,7 @@ const PartnerSection = ({
       <div className="flex flex-wrap justify-center items-center gap-4 sm:gap-6 md:gap-8">
         {partners.map((partner: any, index: number) => (
           <div key={index} className={`flex justify-center ${wrapperClass[size]}`}>
-            <PartnerCard {...partner} size={size} />
+            <PartnerCard {...partner} size={size} priority={size === "large"} />
           </div>
         ))}
       </div>

@@ -1,18 +1,24 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import { SITE_URL } from "@/lib/seo";
 import { ClientLayout } from "./client-layout";
 
+export const viewport: Viewport = { themeColor: "#020407" };
+
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: "IIT BHU Varanasi: E-Summit'27",
   description: "E-Summit is a high-energy celebration where innovation, entrepreneurship, and bold idea converge to shape the future, brought to you by the Entrepreneurship cell IIT BHU",
   
   icons: {
     icon: [
       {
-        url: "/logos/ecell-search-logo-blackbg.jpeg",
+        url: "/logos/icon-blackbg.png",
+        type: "image/png",
         media: "(prefers-color-scheme: dark)",
       },
       {
-        url: "/logos/ecell-search-logo-whitebg.jpeg",
+        url: "/logos/icon-whitebg.png",
+        type: "image/png",
         media: "(prefers-color-scheme: light)",
       },
     ],

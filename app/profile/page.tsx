@@ -3,7 +3,6 @@
 import React, { useState, useEffect, Suspense } from "react";
 import { useSession, signIn } from "next-auth/react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { motion } from "framer-motion";
 import { useToast } from "@/components/ui/use-toast";
 import { studentsAPI } from "@/lib/api";
 import { isStudentProfileComplete } from "@/lib/auth";
@@ -225,9 +224,9 @@ function ProfileContent() {
       <div className="min-h-screen flex items-center justify-center p-4 relative z-10 pt-20">
         <InteractiveBackground />
         <div className="max-w-md w-full bg-white/5 border border-white/10 backdrop-blur-xl rounded-3xl p-8 text-center shadow-2xl">
-          <h2 className="text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-[#F86531] via-[#C42F35] to-[#13324F] mb-4">
+          <h1 className="text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-[#F86531] via-[#C42F35] to-[#13324F] mb-4">
             Login Required
-          </h2>
+          </h1>
           <p className="text-gray-300 mb-8 leading-relaxed">
             Please sign in with Google to fill your student details and register for E-Summit events.
           </p>
@@ -246,11 +245,8 @@ function ProfileContent() {
     <div className="min-h-screen pt-28 pb-20 px-4 relative z-10">
       <InteractiveBackground />
 
-      <motion.div
-        initial={{ opacity: 0, y: 30 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5 }}
-        className="max-w-3xl mx-auto bg-black/60 border border-white/10 backdrop-blur-2xl rounded-3xl p-6 md:p-10 shadow-[0_8px_32px_0_rgba(0,0,0,0.5)]"
+      <div
+        className="rise-in rise-in-panel max-w-3xl mx-auto bg-black/60 border border-white/10 backdrop-blur-2xl rounded-3xl p-6 md:p-10 shadow-[0_8px_32px_0_rgba(0,0,0,0.5)]"
       >
         <div className="text-center mb-8">
           <h1 className="text-3xl md:text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-[#F86531] via-[#C42F35] to-white drop-shadow">
@@ -265,11 +261,12 @@ function ProfileContent() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {/* Full Name */}
             <div>
-              <label className="flex items-center gap-2 text-sm font-semibold text-gray-300 mb-2">
+              <label htmlFor="pf-1" className="flex items-center gap-2 text-sm font-semibold text-gray-300 mb-2">
                 <User className="w-4 h-4 text-[#F86531]" />
                 Full Name <span className="text-[#C42F35]">*</span>
               </label>
               <input
+                id="pf-1"
                 type="text"
                 required
                 value={formData.name}
@@ -281,10 +278,11 @@ function ProfileContent() {
 
             {/* Email (Read-only) */}
             <div>
-              <label className="flex items-center gap-2 text-sm font-semibold text-gray-300 mb-2">
+              <label htmlFor="pf-2" className="flex items-center gap-2 text-sm font-semibold text-gray-300 mb-2">
                 Email Address
               </label>
               <input
+                id="pf-2"
                 type="email"
                 disabled
                 value={formData.email}
@@ -295,11 +293,12 @@ function ProfileContent() {
 
             {/* College Name */}
             <div>
-              <label className="flex items-center gap-2 text-sm font-semibold text-gray-300 mb-2">
+              <label htmlFor="pf-3" className="flex items-center gap-2 text-sm font-semibold text-gray-300 mb-2">
                 <School className="w-4 h-4 text-[#F86531]" />
                 College Name <span className="text-[#C42F35]">*</span>
               </label>
               <input
+                id="pf-3"
                 type="text"
                 required
                 value={formData.collegeName}
@@ -311,11 +310,12 @@ function ProfileContent() {
 
             {/* Phone Number */}
             <div>
-              <label className="flex items-center gap-2 text-sm font-semibold text-gray-300 mb-2">
+              <label htmlFor="pf-4" className="flex items-center gap-2 text-sm font-semibold text-gray-300 mb-2">
                 <Phone className="w-4 h-4 text-[#F86531]" />
                 Phone Number <span className="text-[#C42F35]">*</span>
               </label>
               <input
+                id="pf-4"
                 type="tel"
                 required
                 value={formData.phone}
@@ -327,11 +327,12 @@ function ProfileContent() {
 
             {/* Roll Number */}
             <div>
-              <label className="flex items-center gap-2 text-sm font-semibold text-gray-300 mb-2">
+              <label htmlFor="pf-5" className="flex items-center gap-2 text-sm font-semibold text-gray-300 mb-2">
                 <Hash className="w-4 h-4 text-[#F86531]" />
                 Roll Number / Student ID <span className="text-[#C42F35]">*</span>
               </label>
               <input
+                id="pf-5"
                 type="text"
                 required
                 value={formData.rollNo}
@@ -343,11 +344,12 @@ function ProfileContent() {
 
             {/* Course Type */}
             <div>
-              <label className="flex items-center gap-2 text-sm font-semibold text-gray-300 mb-2">
+              <label htmlFor="pf-6" className="flex items-center gap-2 text-sm font-semibold text-gray-300 mb-2">
                 <GraduationCap className="w-4 h-4 text-[#F86531]" />
                 Course Type <span className="text-[#C42F35]">*</span>
               </label>
               <select
+                id="pf-6"
                 value={formData.courseType}
                 onChange={(e) => handleChange("courseType", e.target.value)}
                 className="w-full bg-zinc-900 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-[#F86531] transition-colors"
@@ -362,11 +364,12 @@ function ProfileContent() {
 
             {/* Branch */}
             <div>
-              <label className="flex items-center gap-2 text-sm font-semibold text-gray-300 mb-2">
+              <label htmlFor="pf-7" className="flex items-center gap-2 text-sm font-semibold text-gray-300 mb-2">
                 <BookOpen className="w-4 h-4 text-[#F86531]" />
                 Branch / Discipline <span className="text-[#C42F35]">*</span>
               </label>
               <select
+                id="pf-7"
                 value={formData.branch}
                 onChange={(e) => handleChange("branch", e.target.value)}
                 className="w-full bg-zinc-900 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-[#F86531] transition-colors"
@@ -381,11 +384,12 @@ function ProfileContent() {
 
             {/* Year of Study */}
             <div>
-              <label className="flex items-center gap-2 text-sm font-semibold text-gray-300 mb-2">
+              <label htmlFor="pf-8" className="flex items-center gap-2 text-sm font-semibold text-gray-300 mb-2">
                 <Calendar className="w-4 h-4 text-[#F86531]" />
                 Year of Study <span className="text-[#C42F35]">*</span>
               </label>
               <select
+                id="pf-8"
                 value={formData.year}
                 onChange={(e) => handleChange("year", e.target.value)}
                 className="w-full bg-zinc-900 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-[#F86531] transition-colors"
@@ -407,11 +411,12 @@ function ProfileContent() {
 
             {/* LinkedIn */}
             <div>
-              <label className="flex items-center gap-2 text-sm font-semibold text-gray-300 mb-2">
+              <label htmlFor="pf-9" className="flex items-center gap-2 text-sm font-semibold text-gray-300 mb-2">
                 <Linkedin className="w-4 h-4 text-[#F86531]" />
                 LinkedIn Profile URL <span className="text-gray-500 text-xs font-normal">(Optional)</span>
               </label>
               <input
+                id="pf-9"
                 type="url"
                 value={formData.linkedinUrl}
                 onChange={(e) => handleChange("linkedinUrl", e.target.value)}
@@ -422,11 +427,12 @@ function ProfileContent() {
 
             {/* Resume Link */}
             <div>
-              <label className="flex items-center gap-2 text-sm font-semibold text-gray-300 mb-2">
+              <label htmlFor="pf-10" className="flex items-center gap-2 text-sm font-semibold text-gray-300 mb-2">
                 <FileText className="w-4 h-4 text-[#F86531]" />
                 Resume Link (Google Drive / public link) <span className="text-gray-500 text-xs font-normal">(Optional)</span>
               </label>
               <input
+                id="pf-10"
                 type="url"
                 value={formData.resumeUrl}
                 onChange={(e) => handleChange("resumeUrl", e.target.value)}
@@ -438,11 +444,12 @@ function ProfileContent() {
 
             {/* Portfolio Link (Optional) */}
             <div>
-              <label className="flex items-center gap-2 text-sm font-semibold text-gray-300 mb-2">
+              <label htmlFor="pf-11" className="flex items-center gap-2 text-sm font-semibold text-gray-300 mb-2">
                 <Globe className="w-4 h-4 text-[#F86531]" />
                 Portfolio / GitHub / Personal Website (Optional)
               </label>
               <input
+                id="pf-11"
                 type="url"
                 value={formData.portfolioUrl}
                 onChange={(e) => handleChange("portfolioUrl", e.target.value)}
@@ -472,7 +479,7 @@ function ProfileContent() {
             </Button>
           </div>
         </form>
-      </motion.div>
+      </div>
     </div>
   );
 }

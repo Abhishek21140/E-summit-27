@@ -1,53 +1,46 @@
-"use client";
-
 import React from "react";
-import Image from "next/image";
+import Image from "@/components/ui/Pic";
 import styles from "./sponsor_card.module.css";
-import SvgDefs from "./svg_defs";
 
-import inflection from "../../public/carousel/Inflection-removebg-preview.png";
-import hundred from "../../public/carousel/100x-removebg-preview.png";
-import antler from "../../public/carousel/Antler-removebg-preview.png";
-import axilor from "../../public/carousel/axilor-removebg-preview.png";
-import faad from "../../public/carousel/faad-removebg-preview.png";
-import fibonacci from "../../public/carousel/FibbonacciX-removebg-preview.png";
-import fluid from "../../public/carousel/fluidventures-removebg-preview.png";
-import forty from "../../public/carousel/FortyTwo.Vc-removebg-preview.png";
-import kae from "../../public/carousel/kae-removebg-preview.png";
-import launch from "../../public/carousel/LaunchX-removebg-preview.png";
-import lets from "../../public/carousel/LetsVenture-removebg-preview.png";
-import pedal from "../../public/carousel/PedalStart-removebg-preview.png";
-import sooni from "../../public/carousel/Soonicorn-removebg-preview.png";
-import west from "../../public/carousel/westbridge-removebg-preview.png";
-import xscale from "../../public/carousel/Xscale-removebg-preview.png";
-import yours from "../../public/carousel/Yournest.png";
-import gs from "../../public/carousel/growth.png";
-import aws from "../../public/carousel/aws-removebg-preview.png";
-import amul from "../../public/carousel/amul-removebg-preview.png";
-import digital from "../../public/carousel/digitalocean.png";
-import zee from "../../public/carousel/zee-removebg-preview.png";
-import unstop from "../../public/carousel/unstop-removebg-preview.png";
-import jag from "../../public/carousel/jaguar.png";
-import micro from "../../public/carousel/microsoft-removebg-preview.png";
-import redbus from "../../public/carousel/redbus-removebg-preview.png";
-import un from "../../public/carousel/unacademy.png";
-import zoho from "../../public/carousel/zoho.png";
-import fresh from "../../public/carousel/freshworks.png";
-import icici from "../../public/carousel/icici-removebg-preview.png";
-import bob from "../../public/carousel/bob.png";
-import se from "../../public/carousel/safe.png";
-import gfg from "../../public/carousel/gfg.png";
-import go from "../../public/carousel/grabon.png";
 
 const SPONSORS = [
-  inflection, hundred, antler, axilor, faad, forty, fibonacci, fluid,
-  kae, launch, lets, pedal, sooni, west, xscale, yours, gs, aws,
-  amul, digital, zee, unstop, jag, micro, redbus, un, zoho,
-  fresh, icici, bob, se, gfg, go
+  "/carousel/Inflection-removebg-preview.png",
+  "/carousel/100x-removebg-preview.png",
+  "/carousel/Antler-removebg-preview.png",
+  "/carousel/axilor-removebg-preview.png",
+  "/carousel/faad-removebg-preview.png",
+  "/carousel/FortyTwo.Vc-removebg-preview.png",
+  "/carousel/FibbonacciX-removebg-preview.png",
+  "/carousel/fluidventures-removebg-preview.png",
+  "/carousel/kae-removebg-preview.png",
+  "/carousel/LaunchX-removebg-preview.png",
+  "/carousel/LetsVenture-removebg-preview.png",
+  "/carousel/PedalStart-removebg-preview.png",
+  "/carousel/Soonicorn-removebg-preview.png",
+  "/carousel/westbridge-removebg-preview.png",
+  "/carousel/Xscale-removebg-preview.png",
+  "/carousel/Yournest.png",
+  "/carousel/growth.png",
+  "/carousel/aws-removebg-preview.png",
+  "/carousel/amul-removebg-preview.png",
+  "/carousel/digitalocean.png",
+  "/carousel/zee-removebg-preview.png",
+  "/carousel/unstop-removebg-preview.png",
+  "/carousel/jaguar.png",
+  "/carousel/microsoft-removebg-preview.png",
+  "/carousel/redbus-removebg-preview.png",
+  "/carousel/unacademy.png",
+  "/carousel/zoho.png",
+  "/carousel/freshworks.png",
+  "/carousel/icici-removebg-preview.png",
+  "/carousel/bob.png",
+  "/carousel/safe.png",
+  "/carousel/gfg.png",
+  "/carousel/grabon.png",
 ];
 
-const MarqueeGroup = () => (
-  <div className={styles.marquee__group}>
+const MarqueeGroup = (props: React.HTMLAttributes<HTMLDivElement>) => (
+  <div className={styles.marquee__group} {...props}>
     {SPONSORS.map((img, index) => (
       <Image
         key={index}
@@ -55,6 +48,8 @@ const MarqueeGroup = () => (
         alt="Sponsor Logo"
         height={140}
         width={200}
+        widths={[192, 384]}
+        sizes="200px"
         className={styles.cardh}
       />
     ))}
@@ -78,7 +73,6 @@ const MarqueeComponent = () => {
       </h2>
 
       <div className={styles.wrapper}>
-        <SvgDefs />
 
         <div className={styles.marquee}>
           <MarqueeGroup />

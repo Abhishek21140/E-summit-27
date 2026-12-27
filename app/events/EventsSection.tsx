@@ -9,13 +9,15 @@ type EventProps = {
 type EventsSectionProps = {
   sectionTitle: React.ReactNode;
   events: EventProps[];
+  priority?: boolean;
 };
 const EventsSection: React.FC<EventsSectionProps> = ({
   sectionTitle,
   events,
+  priority,
 }) => (
   <div>
-    <h1
+    <h2
       className="text-3xl md:text-6xl flex  justify-center font-semibold sm:py-6 inline-block"
       style={{
         background: "linear-gradient(180deg, #F86531, #C42F35, #13324F)",
@@ -24,7 +26,7 @@ const EventsSection: React.FC<EventsSectionProps> = ({
       }}
     >
       {sectionTitle}
-    </h1>
+    </h2>
     <div className={"flex flex-wrap justify-center"}>
       <div
         className={
@@ -37,6 +39,7 @@ const EventsSection: React.FC<EventsSectionProps> = ({
             description={event.description}
             imageUrl={event.imageUrl}
             eventPage={event.eventPage}
+            priority={priority && index < 2}
             key={index}
           />
         ))}

@@ -1,10 +1,17 @@
 import React, { FunctionComponent } from "react";
+import type { Metadata } from "next";
 import { Poppins } from "next/font/google";
+import { pageMeta } from "@/lib/seo";
 import InteractiveBackground from "@/components/InteractiveBackground";
 
 const poppins = Poppins({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
+});
+export const metadata: Metadata = pageMeta({
+  title: "Itinerary | E-Summit'27 IIT BHU",
+  description: "The schedule of E-Summit, IIT (BHU) Varanasi: competitions, talks, panels and the Startup Expo across three days.",
+  path: "/itinerary",
 });
 interface OwnProps {}
 type Props = OwnProps;
@@ -41,7 +48,7 @@ const Page: FunctionComponent<Props> = () => {
             mx-auto my-8
             text-lg text-center
             rounded-2xl overflow-hidden
-            backdrop-blur-sm bg-black/30
+            bg-black/30
           "
         >
           <thead>

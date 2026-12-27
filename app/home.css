@@ -10,7 +10,7 @@ html.lenis body {
 }
 
 .pv-root {
-    font-family: "Satoshi", "General Sans", ui-sans-serif, system-ui, sans-serif;
+    font-family: var(--font-general), ui-sans-serif, system-ui, sans-serif;
     background: #020407;
     color: #fff;
 }
@@ -19,8 +19,63 @@ html.lenis body {
     color: #020407;
 }
 
+.pv-hero-track {
+    height: calc(100svh + 380vh);
+}
+.pv-collage-track {
+    height: calc(100svh + 125vh);
+    content-visibility: auto;
+}
+@media (prefers-reduced-motion: no-preference) {
+    .pv-hero-track:not(.is-live) :is(.h-s1, .h-s2, .h-bird-wrap, .h-stage) {
+        display: none;
+    }
+}
+.nm-section,
+.pv-events,
+.sp-section,
+.pv-sponsors,
+.pv-investors,
+.pv-footer {
+    content-visibility: auto;
+    contain-intrinsic-block-size: auto var(--rest);
+}
+.nm-section { --rest: 800px; }
+.pv-events { --rest: 5280px; }
+.sp-section { --rest: 681px; }
+.pv-sponsors { --rest: 626px; }
+.pv-investors { --rest: 866px; }
+.pv-footer { --rest: 1310px; }
+@media (min-width: 640px) {
+    .pv-events { --rest: 2836px; }
+    .pv-footer { --rest: 954px; }
+}
+@media (min-width: 1024px) {
+    .nm-section { --rest: clamp(1033px, 89.3vw, 1313px); }
+    .pv-events { --rest: 1670px; }
+    .sp-section { --rest: clamp(750px, 59.4vw, 903px); }
+    .pv-sponsors { --rest: clamp(727px, 55.9vw, 868px); }
+    .pv-investors { --rest: clamp(926px, 79.4vw, 1151px); }
+    .pv-footer { --rest: 704px; }
+}
+.h-scene {
+    animation: h-scene-in 2.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.h-lockup > * {
+    animation: h-rise 1.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.h-lockup > :nth-child(3) { animation-delay: 0.12s; }
+.h-lockup > :nth-child(4) { animation-delay: 0.24s; }
+.h-lockup > :nth-child(5) { animation-delay: 0.36s; }
+@keyframes h-scene-in {
+    from { opacity: 0.2; transform: scale(1.12); }
+}
+@keyframes h-rise {
+    from { opacity: 0.02; transform: translate3d(0, 40px, 0); }
+}
+
 .pv-statement {
-    font-family: "Clash Display", "Satoshi", sans-serif;
+    font-family: var(--font-clash), system-ui, sans-serif;
     font-weight: 600;
     font-size: clamp(2.4rem, 6vw, 5.4rem);
     line-height: 1.05;
@@ -30,7 +85,7 @@ html.lenis body {
     text-shadow: 0 8px 40px rgba(0, 0, 0, 0.9), 0 0 40px rgba(248, 101, 49, 0.45);
 }
 .pv-sub {
-    font-family: "Satoshi", sans-serif;
+    font-family: sans-serif;
     font-weight: 500;
     letter-spacing: 0.28em;
     text-transform: uppercase;
@@ -38,7 +93,7 @@ html.lenis body {
     text-shadow: 0 4px 20px rgba(0, 0, 0, 0.8);
 }
 .pv-wordmark {
-    font-family: "Clash Display", "Satoshi", sans-serif;
+    font-family: var(--font-clash), system-ui, sans-serif;
     font-weight: 600;
     font-size: clamp(2.3rem, 10vw, 9.5rem);
     line-height: 1;
@@ -52,7 +107,7 @@ html.lenis body {
     filter: drop-shadow(0 0 30px rgba(248, 101, 49, 0.35));
 }
 .pv-title {
-    font-family: "Clash Display", "Satoshi", sans-serif;
+    font-family: var(--font-clash), system-ui, sans-serif;
     font-weight: 600;
     font-size: clamp(2.5rem, 5vw, 4.25rem);
     line-height: 1.1;
@@ -61,22 +116,6 @@ html.lenis body {
     background-clip: text;
     color: transparent;
     filter: drop-shadow(0 0 22px rgba(248, 101, 49, 0.5));
-}
-.pv-lede {
-    font-family: "Satoshi", sans-serif;
-    font-weight: 500;
-    font-size: clamp(1.15rem, 1.9vw, 1.6rem);
-    line-height: 1.5;
-    color: rgba(255, 255, 255, 0.9);
-    max-width: 30rem;
-    margin-inline: auto;
-}
-.pv-number {
-    font-family: "Clash Display", "Satoshi", sans-serif;
-    font-weight: 600;
-    font-size: clamp(2.5rem, 5vw, 4.25rem);
-    color: #f86531;
-    text-shadow: 0 0 30px rgba(248, 101, 49, 0.55);
 }
 .pv-link {
     font-weight: 600;
@@ -109,49 +148,8 @@ html.lenis body {
     color: #020407;
     box-shadow: 0 0 30px rgba(248, 101, 49, 0.55);
 }
-.pv-round-btn {
-    display: grid;
-    place-items: center;
-    width: 2.75rem;
-    height: 2.75rem;
-    border-radius: 999px;
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    color: #fff;
-    transition: border-color 0.2s ease, background-color 0.2s ease;
-}
-.pv-round-btn:hover {
-    border-color: #f86531;
-    background: rgba(248, 101, 49, 0.12);
-}
-
-.pv-glow-bg {
-    background: radial-gradient(ellipse 45% 50% at 50% 100%, rgba(248, 101, 49, 0.35) 0%, rgba(196, 47, 53, 0.12) 45%, rgba(2, 4, 7, 0) 75%);
-}
-
-.pv-orbit-core {
-    background: radial-gradient(circle, rgba(248, 101, 49, 0.28) 0%, rgba(196, 47, 53, 0.1) 45%, rgba(2, 4, 7, 0) 72%);
-}
-.pv-orb,
-.pv-spin {
-    transform-box: view-box;
-    transform-origin: 200px 200px;
-}
-.pv-spin-1 { animation: pv-spin 60s linear infinite; }
-.pv-spin-2 { animation: pv-spin 26s linear infinite; }
-.pv-spin-3 { animation: pv-spin 90s linear infinite reverse; }
-.pv-spin-4 { animation: pv-spin 18s linear infinite reverse; }
-.pv-orb-dot {
-    filter: drop-shadow(0 0 6px rgba(248, 101, 49, 0.9));
-}
-@keyframes pv-spin {
-    to { transform: rotate(360deg); }
-}
-[data-paused="true"] .pv-spin {
-    animation-play-state: paused;
-}
-
 .nm-statement {
-    font-family: "Clash Display", system-ui, sans-serif;
+    font-family: var(--font-clash), system-ui, sans-serif;
     font-weight: 500;
     font-size: clamp(1.75rem, 4.1vw, 3.9rem);
     line-height: 1.16;
@@ -180,7 +178,7 @@ html.lenis body {
     pointer-events: none;
 }
 .nm-big {
-    font-family: "Clash Display", system-ui, sans-serif;
+    font-family: var(--font-clash), system-ui, sans-serif;
     font-weight: 600;
     font-size: clamp(4.6rem, 15vw, 14rem);
     line-height: 1;
@@ -206,7 +204,7 @@ html.lenis body {
     padding-inline: 0.5rem;
 }
 .nm-mid {
-    font-family: "Clash Display", system-ui, sans-serif;
+    font-family: var(--font-clash), system-ui, sans-serif;
     font-weight: 600;
     font-size: clamp(2.4rem, 5.4vw, 4.75rem);
     line-height: 1;
@@ -229,13 +227,9 @@ html.lenis body {
     overflow: hidden;
 }
 .nm-reel {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-}
-.nm-reel > span {
     display: block;
-    height: 1.08em;
+    white-space: pre;
+    text-align: center;
     line-height: 1.08em;
     font-variant-numeric: tabular-nums;
 }
@@ -313,7 +307,7 @@ html.lenis body {
     opacity: 1;
 }
 .pv-ev-mark {
-    font-family: "Clash Display", "Satoshi", sans-serif;
+    font-family: var(--font-clash), system-ui, sans-serif;
     font-weight: 600;
     font-size: clamp(1.6rem, 2vw, 2rem);
     line-height: 0.95;
@@ -334,7 +328,7 @@ html.lenis body {
     padding: 1.4rem 1.4rem 1.5rem;
 }
 .pv-ev-title {
-    font-family: "Clash Display", "Satoshi", sans-serif;
+    font-family: var(--font-clash), system-ui, sans-serif;
     font-weight: 600;
     font-size: 1.35rem;
     line-height: 1.2;
@@ -374,7 +368,7 @@ html.lenis body {
 }
 
 .pv-split-title {
-    font-family: "Clash Display", system-ui, sans-serif;
+    font-family: var(--font-clash), system-ui, sans-serif;
     font-weight: 600;
     font-size: clamp(2.7rem, 6.4vw, 6.25rem);
     line-height: 0.95;
@@ -386,7 +380,7 @@ html.lenis body {
 }
 .pv-person-name {
     display: block;
-    font-family: "Clash Display", system-ui, sans-serif;
+    font-family: var(--font-clash), system-ui, sans-serif;
     font-weight: 600;
     font-size: clamp(1.3rem, 1.55vw, 1.6rem);
     line-height: 1.1;
@@ -466,6 +460,7 @@ html.lenis body {
     place-items: center;
     transform: rotateY(180deg);
     background:
+        url("/brand/mark-240w.webp") center / 38% auto no-repeat,
         radial-gradient(120% 70% at 50% 105%, rgba(248, 101, 49, 0.4), rgba(248, 101, 49, 0) 60%),
         linear-gradient(180deg, #13324f, #07111d);
     box-shadow: inset 0 0 0 1px rgba(248, 101, 49, 0.35);
@@ -633,7 +628,7 @@ html.lenis body {
     padding: 1rem 1rem 1.1rem;
 }
 .inv-name {
-    font-family: "Clash Display", system-ui, sans-serif;
+    font-family: var(--font-clash), system-ui, sans-serif;
     font-weight: 600;
     font-size: clamp(1rem, 1.25vw, 1.2rem);
     line-height: 1.15;
@@ -725,7 +720,7 @@ html.lenis body {
     box-shadow: 0 -2px 0 rgba(255, 220, 180, 0.9), 0 -20px 70px rgba(248, 101, 49, 0.8), 0 -80px 180px rgba(196, 47, 53, 0.45);
 }
 .pv-foot-head {
-    font-family: "Clash Display", "Satoshi", sans-serif;
+    font-family: var(--font-clash), system-ui, sans-serif;
     font-weight: 700;
     font-size: 14px;
     letter-spacing: 0.08em;
@@ -741,7 +736,7 @@ html.lenis body {
     color: #f86531;
 }
 .pv-tagline {
-    font-family: "Clash Display", "Satoshi", sans-serif;
+    font-family: var(--font-clash), system-ui, sans-serif;
     font-weight: 600;
     font-size: 20px;
     letter-spacing: 0.02em;
@@ -753,13 +748,10 @@ html.lenis body {
     .nm-sun {
         transform: translateY(50%);
     }
-    .pv-spin {
-        animation: none;
-    }
 }
 
 .pv-collage-title {
-    font-family: "Clash Display", "Satoshi", sans-serif;
+    font-family: var(--font-clash), system-ui, sans-serif;
     font-weight: 600;
     font-size: clamp(2.1rem, 7.4vw, 7.5rem);
     line-height: 0.98;
@@ -773,8 +765,17 @@ html.lenis body {
 }
 
 @media (prefers-reduced-motion: reduce) {
+    .pv-hero-track,
+    .pv-collage-track {
+        height: auto;
+    }
     .pv-hero {
+        position: relative;
         height: auto !important;
+    }
+    .h-scene,
+    .h-lockup > * {
+        animation: none;
     }
     .pv-hero .h-lockup {
         position: relative;
@@ -798,7 +799,7 @@ html.lenis body {
 }
 
 .pv-story {
-    font-family: "Clash Display", "Satoshi", sans-serif;
+    font-family: var(--font-clash), system-ui, sans-serif;
     font-weight: 500;
     font-size: clamp(1.2rem, 2.75vw, 2.7rem);
     line-height: 1.25;

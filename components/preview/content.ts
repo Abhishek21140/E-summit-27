@@ -1,12 +1,3 @@
-export const SUMMIT = {
-  name: "E-Summit’27",
-  theme: "Dawn of the Defiant",
-  dates: "29–31 January 2027",
-  place: "IIT (BHU) Varanasi",
-  startsAt: "2027-01-29T09:00:00+05:30",
-  endsAt: "2027-01-31T23:59:00+05:30",
-};
-
 export type Speaker = { name: string; role: string; photo: string };
 
 export const SPEAKERS_A: Speaker[] = [
@@ -37,49 +28,6 @@ export const SPEAKERS_B: Speaker[] = [
   { name: "Sahil Makkar", role: "Partner, India Quotient", photo: "/presentspeaker/sahilmakkar.png" },
   { name: "Anand Nahar", role: "Founder, Zorko", photo: "/presentspeaker/anandNahar.png" },
   { name: "Gunjan Shukla", role: "Global Head of Finance, Prosus", photo: "/presentspeaker/gunjanshukla.png" },
-];
-
-export type Session = { time?: string; title: string; venue: string };
-export type Day = { date: string; month: string; label: string; title: string; sessions: Session[] };
-
-export const DAYS: Day[] = [
-  {
-    date: "29",
-    month: "January",
-    label: "Day 1",
-    title: "Opening night",
-    sessions: [
-      { time: "4:30 pm", title: "Inauguration ceremony", venue: "Swatantrata Bhawan" },
-      { title: "Fireside session with Ashneer Grover", venue: "Swatantrata Bhawan" },
-      { title: "Keynote by Col. Rajeev Bharwan", venue: "Swatantrata Bhawan" },
-      { time: "6:30 pm", title: "UNCUT with Pranav Sharma", venue: "Swatantrata Bhawan" },
-    ],
-  },
-  {
-    date: "30",
-    month: "January",
-    label: "Day 2",
-    title: "The expo opens, finals begin",
-    sessions: [
-      { time: "9:00 am", title: "Startup Expo, day one", venue: "Rajputana Ground" },
-      { time: "9:30 am", title: "Keynote by Jay Chaudhry", venue: "E-Hall" },
-      { time: "1:30 pm", title: "AI panel", venue: "ABLT-4" },
-      { time: "2:00 pm", title: "Finals: Million Dollar Pitch, FusionForge, Verdict Arena, Venture Verse", venue: "LT-3" },
-    ],
-  },
-  {
-    date: "31",
-    month: "January",
-    label: "Day 3",
-    title: "Pitch day, then the close",
-    sessions: [
-      { time: "8:00 am", title: "Startup Expo, day two", venue: "Rajputana Ground" },
-      { time: "11:30 am", title: "VC panel", venue: "ABLT-4" },
-      { time: "1:00 pm", title: "Shark Tank panel", venue: "Swatantrata Bhawan" },
-      { time: "2:00 pm", title: "Session with Aman Gupta", venue: "Swatantrata Bhawan" },
-      { time: "7:00 pm", title: "Closing ceremony", venue: "Swatantrata Bhawan" },
-    ],
-  },
 ];
 
 export type Photo = { src: string; alt: string; caption: string };
@@ -115,31 +63,4 @@ export const PARTNERS: Partner[] = [
   { name: "Bank of Baroda", logo: "/brand/partners/bank-of-baroda.png", w: 218, h: 142 },
   { name: "GeeksforGeeks", logo: "/brand/partners/geeksforgeeks.png", w: 200, h: 102 },
   { name: "Unstop", logo: "/brand/partners/unstop.png", w: 179, h: 71 },
-];
-
-export const FAQS = [
-  {
-    q: "When and where is E-Summit’27?",
-    a: "29 to 31 January 2027, on the IIT (BHU) Varanasi campus. Some competitions take submissions before the summit, so check each event’s page for its deadline.",
-  },
-  {
-    q: "How will I hear about updates?",
-    a: "By email, at the address you register with. If something is urgent, the team will call you.",
-  },
-  {
-    q: "What do the sessions cover?",
-    a: "Starting and running a company, raising money, product, technology and leadership. Last year’s schedule had keynotes, fireside chats, and panels on AI, gaming, venture capital, plus a Shark Tank panel.",
-  },
-  {
-    q: "Can I meet the investors?",
-    a: "Yes. A networking session brings startups and participants together with the investors and professionals attending the summit.",
-  },
-  {
-    q: "How can my startup take part?",
-    a: "Book a stall at the Startup Expo to demo your product to the whole summit, or enter the competitions, including the Million Dollar Pitch, where startups pitch to investors.",
-  },
-  {
-    q: "Is accommodation provided?",
-    a: "Yes. The team arranges stay and meals for attendees with a summit pass.",
-  },
 ];
