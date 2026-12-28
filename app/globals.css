@@ -302,6 +302,54 @@ main {
     justify-content: center;
 }
 
+/* The intro keeps the site chrome hidden, then reveals it gently with the page. */
+body[data-phoenix-intro-stage="ready"] header,
+body[data-phoenix-intro-stage="playing"] header,
+body[data-phoenix-intro-stage="settling"] header,
+body[data-phoenix-intro-stage="ready"] .ticket-fixed,
+body[data-phoenix-intro-stage="playing"] .ticket-fixed,
+body[data-phoenix-intro-stage="settling"] .ticket-fixed {
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+}
+
+body[data-phoenix-intro-stage="revealing"] header {
+    animation: phoenix-header-enter 1.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+body[data-phoenix-intro-stage="revealing"] .ticket-fixed {
+    animation: phoenix-ticket-enter 1.55s cubic-bezier(0.2, 0.7, 0.2, 1) 0.28s both;
+}
+
+body[data-phoenix-intro-stage="revealing"] main > .pv-root {
+    animation: phoenix-page-enter 2.35s cubic-bezier(0.2, 0.7, 0.2, 1) 0.12s both;
+}
+
+@keyframes phoenix-header-enter {
+    from { opacity: 0; filter: blur(9px); translate: 0 -18px; }
+    to { opacity: 1; filter: blur(0); translate: 0 0; }
+}
+
+@keyframes phoenix-ticket-enter {
+    from { opacity: 0; filter: blur(5px); translate: 110% 0; }
+    to { opacity: 1; filter: blur(0); translate: 0 0; }
+}
+
+@keyframes phoenix-page-enter {
+    from { opacity: 0; filter: blur(8px); translate: 0 12px; }
+    to { opacity: 1; filter: blur(0); translate: 0 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body[data-phoenix-intro-stage="revealing"] header,
+    body[data-phoenix-intro-stage="revealing"] .ticket-fixed,
+    body[data-phoenix-intro-stage="revealing"] main > .pv-root {
+        animation-duration: 1ms;
+        animation-delay: 0ms;
+    }
+}
+
 /* //------------------------> */
 
 

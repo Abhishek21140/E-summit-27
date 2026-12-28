@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import "./home.css";
 import { clash, general } from "@/lib/fonts";
 import { pageMeta } from "@/lib/seo";
-import Hero from "@/components/preview/Hero";
+import PhoenixHero from "@/components/Hero";
+import SummitStory from "@/components/preview/Hero";
 import Motion from "@/components/preview/MotionStarter";
 import { Collage, Events, Investors, Numbers, Speakers, Sponsors, SunFooter } from "@/components/preview/Sections";
 
@@ -17,7 +18,8 @@ export default function Home() {
   return (
     <div className={`pv-root relative w-full ${clash.variable} ${general.variable}`}>
       <Motion />
-      <Hero />
+      <PhoenixHero />
+      <SummitStory />
       <Collage />
       <Numbers />
       <Events />
