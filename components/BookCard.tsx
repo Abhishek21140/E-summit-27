@@ -1,7 +1,7 @@
 import type React from "react";
-import Link from "next/link";
+import HoverLink from "@/components/ui/HoverLink";
 import { Card, CardContent } from "./ui/card";
-import Image from "next/image";
+import Image from "@/components/ui/Pic";
 interface Review {
   reviewer: string;
   comment: string;
@@ -29,12 +29,16 @@ const BookCard: React.FC<BookCardProps> = ({
         <Image
           src={imgURL || "/placeholder.svg"}
           alt={title}
+          width={278}
+          height={436}
+          sizes="224px"
+          priority={index === 0}
           className="w-full h-full object-cover rounded mb-4"
         />
-        <Link href={`/recommendations/${index}`}>
+        <HoverLink href={`/recommendations/${index}`}>
           <h2 className="text-xl font-bold hover:underline">{title}</h2>
-        </Link>
-        <p className="text-muted-foreground">by {author}</p>
+        </HoverLink>
+        <p className="text-gray-500">by {author}</p>
 
         
       </CardContent>

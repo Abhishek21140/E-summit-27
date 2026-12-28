@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/ui/HoverLink";
 import { FaInstagram, FaLinkedin } from "react-icons/fa";
 import { FaXTwitter, FaYoutube } from "react-icons/fa6";
 
@@ -29,11 +29,13 @@ export default function Footer() {
         <div className="md:col-span-6">
           <Link href="/" className="inline-block" aria-label="E-Summit'27 home">
             <img
-              src="/brand/logo-main.webp"
+              src="/brand/esummit27-logo-640.webp"
+              loading="lazy"
+              decoding="async"
               alt="IIT BHU's E-Summit'27: Dawn of the Defiant"
               width={640}
-              height={217}
-              className="-ml-3 h-auto w-[17rem] sm:w-[19rem]"
+              height={243}
+              className="-ml-3 h-auto w-[15.2rem] sm:w-[17rem]"
             />
           </Link>
           <p className="mt-8 max-w-[28rem] text-sm leading-relaxed text-[#F5EFE6]/65">

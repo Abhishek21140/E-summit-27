@@ -13,9 +13,12 @@
   /* Ensure proper stacking */
   isolation: isolate;
   z-index: 10;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 340px;
 }
 
 .cardh {
+  object-fit: contain;
   /* Fixed dimensions */
   height: 120px;
   width: 200px;

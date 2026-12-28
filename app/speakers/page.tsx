@@ -1,29 +1,29 @@
 import React, { FunctionComponent } from "react";
 import type { Metadata } from "next";
-import Contact from "@/components/Contact";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import SpeakerTabs from "@/components/SpeakerTabs";
 import { past_speakers_data } from "@/app/speakers/speaker_data";
 import { present_speakers_data } from "@/app/speakers/speaker_data";
 import SpeakerCard from "@/components/SpeakerCard";
+import { pageMeta } from "@/lib/seo";
 import InteractiveBackground from "@/components/InteractiveBackground";
-export const metadata: Metadata = {
-  referrer: "origin-when-cross-origin",
-  title: {
-    default: "Speakers | E-Summit'27 IIT BHU",
-    template: "%s | Speakers | E-Summit'27 IIT BHU",
-  },
-};
+export const metadata: Metadata = pageMeta({
+  title: "Speakers | E-Summit'27 IIT BHU",
+  description: "Founders, investors and industry leaders who have spoken at E-Summit, IIT (BHU) Varanasi, with the 2026 line-up and past speakers.",
+  path: "/speakers",
+});
 const SpeakerSection = ({
   title,
   speakers,
+  priority,
 }: {
   title: string;
   speakers: any[];
+  priority?: boolean;
 }) => {
   if (!speakers || speakers.length === 0) return null;
 
   return (
-    <div className="w-full mb-20">
+    <div className={`w-full mb-20 ${priority ? "" : "lazy-paint [--rest:2546px] md:[--rest:1012px]"}`}>
       <h2 className="text-3xl sm:text-4xl font-semibold text-center mb-10">
         {title}
       </h2>
@@ -37,6 +37,7 @@ const SpeakerSection = ({
             instaURL={speaker.instaURL}
             linkedinURL={speaker.linkedinURL}
             imgURL={speaker.imgURL}
+            priority={priority && index < 3}
           />
         ))}
       </div>
@@ -79,69 +80,42 @@ const page: FunctionComponent<Props> = () => {
           </div>
 
           <div className="flex justify-center">
-            <Tabs
-              defaultValue="presentSpeaker"
-              className="sm:w-[400px] md:w-[1200px] text-center"
-            >
-              <TabsList>
-                <TabsTrigger value="presentSpeaker" className="text-sm sm:text-base md:text-lg lg:text-xl font-medium">
-                  E-Summit &apos;26 Speakers
-                </TabsTrigger>
-                <TabsTrigger value="pastSpeaker" className="text-sm sm:text-base md:text-lg lg:text-xl font-medium">
-                  Past Speakers
-                </TabsTrigger>
-              </TabsList>
-              <TabsContent value="presentSpeaker">
-  <div className="pt-16">
-
-    <SpeakerSection
-      title="Keynote Speakers 2026"
-      speakers={present_speakers_data.keynote}
-    />
-
-    <SpeakerSection
-      title="Shark Tank Panel 2026"
-      speakers={present_speakers_data.sharktank}
-    />
-
-    <SpeakerSection
-      title="VC Panel 2026"
-      speakers={present_speakers_data.vcpanel}
-    />
-
-    <SpeakerSection
-      title="AI Panel 2026"
-      speakers={present_speakers_data.aipanel}
-    />
-
-    <SpeakerSection
-      title="Gaming Panel 2026"
-      speakers={present_speakers_data.gamingpanel}
-    />
-
-<SpeakerSection
-      title="Comic Panel 2026"
-      speakers={present_speakers_data.comicpanel}
-    />
-
-  </div>
-</TabsContent>
-
-              <TabsContent value="pastSpeaker">
-                <div className="md:flex flex-wrap justify-center items-start p-10">
-                  {past_speakers_data.map((speaker: any, index) => (
-                    <SpeakerCard
-                      name={speaker.name}
-                      des={speaker.des}
-                      instaURL={speaker.instaURL}
-                      linkedinURL={speaker.linkedinURL}
-                      imgURL={speaker.imgURL}
-                      key={index}
-                    />
-                  ))}
-                </div>
-              </TabsContent>
-            </Tabs>
+            <SpeakerTabs
+              tabs={[
+                {
+                  id: "present",
+                  label: "E-Summit '26 Speakers",
+                  content: (
+                    <div className="pt-16">
+                      <SpeakerSection title="Keynote Speakers 2026" speakers={present_speakers_data.keynote} priority />
+                      <SpeakerSection title="Shark Tank Panel 2026" speakers={present_speakers_data.sharktank} />
+                      <SpeakerSection title="VC Panel 2026" speakers={present_speakers_data.vcpanel} />
+                      <SpeakerSection title="AI Panel 2026" speakers={present_speakers_data.aipanel} />
+                      <SpeakerSection title="Gaming Panel 2026" speakers={present_speakers_data.gamingpanel} />
+                      <SpeakerSection title="Comic Panel 2026" speakers={present_speakers_data.comicpanel} />
+                    </div>
+                  ),
+                },
+                {
+                  id: "past",
+                  label: "Past Speakers",
+                  content: (
+                    <div className="md:flex flex-wrap justify-center items-start p-10">
+                      {past_speakers_data.map((speaker: any, index) => (
+                        <SpeakerCard
+                          name={speaker.name}
+                          des={speaker.des}
+                          instaURL={speaker.instaURL}
+                          linkedinURL={speaker.linkedinURL}
+                          imgURL={speaker.imgURL}
+                          key={index}
+                        />
+                      ))}
+                    </div>
+                  ),
+                },
+              ]}
+            />
           </div>
           {/* <Contact /> */}
         </div>

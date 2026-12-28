@@ -26,6 +26,6 @@ Archana's life is filled with vibrant experiences—from volunteering for differ
       },
 
     ],
-    imgURL: "https://m.media-amazon.com/images/I/710angGC0vL._AC_UY436_QL65_.jpg",
+    imgURL: "https://m.media-amazon.com/images/I/710angGC0vL._AC_UY872_QL65_.jpg",
   },
 ];

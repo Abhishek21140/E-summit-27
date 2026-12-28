@@ -1,6 +1,14 @@
 import React, { FunctionComponent } from "react";
 
+import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Guestcard from "@/components/guestcard/Guestcard";
+
+export const metadata: Metadata = pageMeta({
+  title: "Guest Talks | E-Summit'27 IIT BHU",
+  description: "Speakers and guests of E-Summit, the annual startup summit of IIT (BHU) Varanasi by E-Cell.",
+  path: "/guest-talks",
+});
 
 interface OwnProps {}
 

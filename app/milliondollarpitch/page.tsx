@@ -1,13 +1,15 @@
-"use client";
 import React, { FunctionComponent } from "react";
-import { startupEvents } from "@/app/events/eventsData";
-import EventsSection from "@/app/events/EventsSection";
 import InteractiveBackground from "@/components/InteractiveBackground";
 import { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { Poppins } from "next/font/google";
-import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import MarqueeComponent from "@/components/sponsorCard/sponsor_card";
+export const metadata: Metadata = pageMeta({
+  title: "Million Dollar Pitch | E-Summit'27 IIT BHU",
+  description: "Pitch to VCs, angels and founders at Million Dollar Pitch, the flagship startup pitching event of E-Summit'27, March 2027 at IIT (BHU) Varanasi.",
+  path: "/milliondollarpitch",
+});
 interface OwnProps {}
 type Props = OwnProps;
 const poppins = Poppins({
@@ -15,7 +17,6 @@ const poppins = Poppins({
     weight: ["400", "500", "600", "700"],
 });
 const page: FunctionComponent<Props> = () => {
-    const millionDollarPitchEvents = startupEvents.filter((event) => event.title === "Million Dollar Pitch");
     return (
         <>
             <InteractiveBackground />
@@ -30,7 +31,7 @@ const page: FunctionComponent<Props> = () => {
                         <p>• Featuring Shark Tank Founders</p>
                         <p>• Exclusive Networking Dinner at Ganga Ghats</p>
                     </div>
-                    <p className="mt-8 text-base md:text-lg font-semibold uppercase tracking-wide text-[#F86531]">29th Jan - 31st Jan · IIT BHU, Varanasi</p>
+                    <p className="mt-8 text-base md:text-lg font-semibold uppercase tracking-wide text-[#F86531]">March 2027 · IIT BHU, Varanasi</p>
                 </div>
                 <div className="mt-28 mb-24 flex justify-center">
                     <Button
@@ -43,13 +44,13 @@ const page: FunctionComponent<Props> = () => {
                             shadow-[0_0_30px_rgba(248,101,49,0.6)]
                         "
                     >
-                        <Link href="https://unstop.com/competitions/million-dollar-pitch-e-summit26-iit-bhu-varanasi-iit-bhu-1603797">
+                        <a href="https://unstop.com/competitions/million-dollar-pitch-e-summit26-iit-bhu-varanasi-iit-bhu-1603797">
                             Register Now
-                        </Link>
+                        </a>
                     </Button>
                 </div>
             </section>
-            <div className="mt-24 bg-black/40 py-16 backdrop-blur-sm">
+            <div className="mt-24 bg-black/40 py-16">
                 <MarqueeComponent />
             </div>
         </>

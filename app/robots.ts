@@ -5,7 +5,8 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: "*",
       allow: "/",
+      disallow: ["/api/", "/post-login"],
     },
-    sitemap: "https://esummit.ecelliitbhu.in/sitemap",
+    sitemap: "https://esummit.ecelliitbhu.in/sitemap.xml",
   };
 }

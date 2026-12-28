@@ -1,7 +1,15 @@
-import Link from "next/link";
-import Image from "next/image";
+import HoverLink from "@/components/ui/HoverLink";
+import Image from "@/components/ui/Pic";
+import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+
+export const metadata: Metadata = pageMeta({
+  title: "Startup Junction 2026 | E-Cell IIT BHU",
+  description: "Startup Junction connects high-potential startups with India's top venture firms in Bangalore, Delhi and Mumbai. By E-Cell, IIT (BHU) Varanasi.",
+  path: "/SJ",
+});
 
 interface SJPageProps {
   city?: string;
@@ -32,7 +40,7 @@ export default function SJPage({ city, date }: SJPageProps = {}) {
             <h1 className="text-4xl md:text-6xl font-bold mb-4 text-[#4FA3E3]">
               Startup Junction 2026 {city ? `- ${city}` : ""}
             </h1>
-            <p className="text-xl md:text-2xl text-[#C42F35] mb-6 italic">
+            <p className="text-xl md:text-2xl text-[#D94A50] md:text-[#C42F35] mb-6 italic">
               Where Ambition Meets Investment
             </p>
             <p className="text-lg md:text-xl max-w-2xl mx-auto mb-4 text-gray-300">
@@ -69,7 +77,7 @@ export default function SJPage({ city, date }: SJPageProps = {}) {
                 asChild
                 className="px-8 py-3 text-lg font-semibold text-black bg-gradient-to-r from-[#F86531] via-[#C42F35] to-[#13324F] hover:opacity-90 transition-all duration-200"
               >
-                <Link
+                <HoverLink
                   href={
                     city
                       ? `/payment?type=startup_junction&city=${city.toLowerCase()}`
@@ -77,7 +85,7 @@ export default function SJPage({ city, date }: SJPageProps = {}) {
                   }
                 >
                   Register Now
-                </Link>
+                </HoverLink>
               </Button>
 
             
@@ -94,6 +102,8 @@ export default function SJPage({ city, date }: SJPageProps = {}) {
                           src={lg.src}
                           alt={lg.alt}
                           fill
+                          widths={[256, 384, 512]}
+                          sizes="224px"
                           className="object-contain"
                         />
                       </div>

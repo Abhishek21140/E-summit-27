@@ -1,10 +1,22 @@
+import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import { Star } from "lucide-react";
 import { book_data } from "../book_data";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
-import Image from "next/image";
+import Image from "@/components/ui/Pic";
+
+export function generateMetadata({ params }: { params: { id: string } }): Metadata {
+  const book = book_data[Number.parseInt(params.id)];
+  if (!book) return {};
+  return pageMeta({
+    title: `${book.title} | E-Summit'27 IIT BHU`,
+    description: `${book.title} by ${book.author}. Reader reviews and ratings on the E-Cell, IIT (BHU) Varanasi reading list.`,
+    path: `/recommendations/${params.id}`,
+  });
+}
 
 export default function BookDetailPage({ params }: { params: { id: string } }) {
   const bookIndex = Number.parseInt(params.id);
@@ -29,13 +41,15 @@ export default function BookDetailPage({ params }: { params: { id: string } }) {
               className="w-full rounded-lg shadow-lg"
               width={300}
               height={450}
+              sizes="(min-width: 768px) 300px, 80vw"
+              priority
             />
           </div>
 
           <CardContent className="space-y-6 p-0">
             <div>
               <h1 className="text-4xl font-bold mb-2">{book.title}</h1>
-              <p className="text-xl text-muted-foreground">
+              <p className="text-xl text-gray-500">
                 Author(s) : {book.author}
               </p>
             </div>
@@ -59,7 +73,7 @@ export default function BookDetailPage({ params }: { params: { id: string } }) {
               <Badge variant="secondary">{book.genre}</Badge>
             </div>
 
-            <p className="mt-4 text-muted-foreground">{book.description}</p>
+            <p className="mt-4 text-gray-500">{book.description}</p>
 
             <Separator />
 
@@ -82,7 +96,7 @@ export default function BookDetailPage({ params }: { params: { id: string } }) {
                     </div>
                     <span className="font-medium">{review.reviewer}</span>
                   </div>
-                  <p className="text-muted-foreground">{review.comment}</p>
+                  <p className="text-gray-500">{review.comment}</p>
                   {idx !== book.reviews.length - 1 && <Separator />}
                 </div>
               ))}

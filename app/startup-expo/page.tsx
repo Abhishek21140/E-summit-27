@@ -1,25 +1,17 @@
 import React, { FunctionComponent } from "react";
-import Link from "next/link";
+import HoverLink from "@/components/ui/HoverLink";
 import { Button } from "@/components/ui/button";
 import MarqueeComponentSsp from "@/components/sponsorCard/ssp-startup-expo_sponsor-card";
 import MarqueeComponentPi from "@/components/sponsorCard/pi-startup-expo_sponsor-card";
-import {
-  funEvents,
-  startupEvents,
-  stategyEvents,
-} 
-from "@/app/events/eventsData";
-import EventsSection from "@/app/events/EventsSection";
+import { pageMeta } from "@/lib/seo";
 import InteractiveBackground from "@/components/InteractiveBackground";
 import { Metadata } from "next";
 import { Poppins } from "next/font/google"; 
-export const metadata: Metadata = {
-  referrer: "origin-when-cross-origin",
-  title: {
-    default: "Startup-Expo | E-Summit'27 IIT BHU",
-    template: "%s | Startup-Expo | E-Summit'27 IIT BHU",
-  },
-};
+export const metadata: Metadata = pageMeta({
+  title: "Startup Expo | E-Summit'27 IIT BHU",
+  description: "Showcase your startup at Startup Expo 2027, IIT (BHU) Varanasi: 60+ startups, 50+ investors and VC firms, product launches and panels in March 2027.",
+  path: "/startup-expo",
+});
 interface OwnProps {}
 type Props = OwnProps;
 const poppins = Poppins({
@@ -57,7 +49,7 @@ const page: FunctionComponent<Props> = () => {
           </div>
 
           <p className="mt-8 text-base md:text-lg font-semibold uppercase tracking-wide text-[#F86531]">
-            29th Jan - 31st Jan · IIT BHU, Varanasi
+            March 2027 · IIT BHU, Varanasi
           </p>
         </div>
 
@@ -71,7 +63,7 @@ const page: FunctionComponent<Props> = () => {
             ].map(([value, label]) => (
               <div
                 key={label}
-                className="h-32 rounded-2xl border border-white/15 bg-black/50 backdrop-blur-sm flex flex-col items-center justify-center"
+                className="h-32 rounded-2xl border border-white/15 bg-black/50 flex flex-col items-center justify-center"
               >
                 <p className="text-3xl font-bold text-white">{value}</p>
                 <p className="text-sm uppercase tracking-wider text-white/50">
@@ -97,7 +89,7 @@ const page: FunctionComponent<Props> = () => {
             ].map((item) => (
               <div
                 key={item}
-                className="rounded-2xl border border-white/15 bg-black/50 backdrop-blur-sm p-6 text-white/80"
+                className="rounded-2xl border border-white/15 bg-black/50 p-6 text-white/80"
               >
                 {item}
               </div>
@@ -121,21 +113,21 @@ const page: FunctionComponent<Props> = () => {
               shadow-[0_0_30px_rgba(248,101,49,0.6)]
             "
           >
-            <Link href="/payment?type=startup-expo">
+            <HoverLink href="/payment?type=startup-expo">
               Register Your Startup
-            </Link>
+            </HoverLink>
           </Button>
         </div>
       </section>
 
-      <div className="bg-black/40 py-20 backdrop-blur-sm">
+      <div className="bg-black/40 py-20">
         <div className="max-w-4xl mx-auto px-6 text-center">
           <h2 className="text-4xl font-bold text-white mb-10">
             Contact Us
           </h2>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
-            <div className="rounded-2xl border border-white/15 bg-black/50 backdrop-blur-sm p-6 text-white/80">
+            <div className="rounded-2xl border border-white/15 bg-black/50 p-6 text-white/80">
               <p className="text-lg font-semibold">Gourav Pandey</p>
               <p className="mt-2">📞 +91 89557 94001</p>
               <p className="mt-1 text-sm">
@@ -143,7 +135,7 @@ const page: FunctionComponent<Props> = () => {
               </p>
             </div>
 
-            <div className="rounded-2xl border border-white/15 bg-black/50 backdrop-blur-sm p-6 text-white/80">
+            <div className="rounded-2xl border border-white/15 bg-black/50 p-6 text-white/80">
               <p className="text-lg font-semibold">Oppilan Iniyan</p>
               <p className="mt-2">📞 +91 63612 48752</p>
               <p className="mt-1 text-sm">
@@ -154,10 +146,10 @@ const page: FunctionComponent<Props> = () => {
         </div>
       </div>
 
-      <div className="mt-2 py-16 backdrop-blur-sm">
+      <div className="mt-2 py-16">
         <MarqueeComponentSsp />
       </div>
-      <div className="mt-2 py-16 backdrop-blur-sm">
+      <div className="mt-2 py-16">
         <MarqueeComponentPi />
       </div>
     

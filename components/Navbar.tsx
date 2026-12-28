@@ -1,18 +1,10 @@
 "use client";
 import React, { useState, useEffect, FunctionComponent, useRef } from "react";
-import Image from "next/image";
-import Link from "next/link";
+import dynamic from "next/dynamic";
 import { usePathname } from "next/navigation";
-import { Button } from "@/components/ui/button";
-import { Menu, X, ChevronDown, LogIn, LogOut, User as UserIcon, UserCheck, Sparkles } from "lucide-react";
-import {
-	DropdownMenu,
-	DropdownMenuContent,
-	DropdownMenuItem,
-	DropdownMenuLabel,
-	DropdownMenuSeparator,
-	DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
+import HoverLink from "@/components/ui/HoverLink";
+import { SJ_TRIGGER_CLASS } from "@/components/navStyles";
+import { Menu, X, ChevronDown, LogIn, LogOut, UserCheck } from "lucide-react";
 import { useESummitAuth } from "@/context/ESummitAuthContext";
 const navItems = [
 	{ name: "Events", link: "/events" },
@@ -25,13 +17,29 @@ const navItems = [
 	{ name: "Million Dollar Pitch", shortName: "MDP", link: "/milliondollarpitch" },
 ];
 const sjCities = ["delhi", "mumbai", "bangalore"];
+const SJStatic = () => (
+	<button type="button" className={SJ_TRIGGER_CLASS}>
+		SJ
+		<ChevronDown size={14} className="transition-transform" />
+	</button>
+);
+const SJMenu = dynamic(() => import("@/components/NavMenus").then((m) => m.SJMenu), { ssr: false, loading: SJStatic });
+const AccountMenu = dynamic(() => import("@/components/NavMenus").then((m) => m.AccountMenu), { ssr: false });
 const Navbar: FunctionComponent = () => {
 	const pathname = usePathname();
 	const { user, isAuthenticated, hasProfile, login, logout, status } = useESummitAuth();
 	const [scrolling, setScrolling] = useState(false);
 	const [isHoveringSJ, setIsHoveringSJ] = useState(false);
 	const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+	const [menusReady, setMenusReady] = useState(false);
 	const hoverTimeout = useRef<NodeJS.Timeout | null>(null);
+	useEffect(() => {
+		if (menusReady || !window.matchMedia("(min-width: 1024px)").matches) return;
+		const ready = () => setMenusReady(true);
+		const events = ["pointermove", "keydown"] as const;
+		events.forEach((e) => window.addEventListener(e, ready, { once: true, passive: true }));
+		return () => events.forEach((e) => window.removeEventListener(e, ready));
+	}, [menusReady]);
 	useEffect(() => {
 		let last = window.scrollY > 10;
 		let raf = 0;
@@ -93,15 +101,14 @@ const Navbar: FunctionComponent = () => {
 					<div className="relative px- md:px-6 py-0">
 						<div className="flex items-center justify-between gap-4">
 							{/* Left: logo + brand text (like Apple wordmark) */}
-							<Link
+							<HoverLink
 								href="/"
 								className="flex items-center gap-0 shrink-0 group"
 							>
-								<Image
-									unoptimized
-									src="/brand/logo-main.webp"
+								<img
+									src="/brand/esummit27-logo-320.webp"
 									alt="E-Summit'27: Dawn of the Defiant"
-									width={170}
+									width={153}
 									height={58}
 									className={`
                     object-contain transition-transform duration-300
@@ -117,7 +124,7 @@ const Navbar: FunctionComponent = () => {
                 >
                   E‑Summit 27
                 </span> */}
-							</Link>
+							</HoverLink>
 							{/* ========== DESKTOP NAV (APPLE‑LIKE) ========== */}
 							<div className="hidden lg:flex items-center justify-between flex-1">
 								<ul className="flex items-center gap-1 xl:gap-2 mx-auto text-[13px] xl:text-[14px] font-semibold">
@@ -125,7 +132,7 @@ const Navbar: FunctionComponent = () => {
 										const isActive = pathname === item.link;
 										return (
 											<li key={item.link} className="shrink-0">
-												<Link
+												<HoverLink
 													href={item.link}
 													className={`
                             px-2.5 xl:px-3 py-1.5 rounded-full whitespace-nowrap block
@@ -145,7 +152,7 @@ const Navbar: FunctionComponent = () => {
 													) : (
 														item.name
 													)}
-												</Link>
+												</HoverLink>
 											</li>
 										);
 									})}
@@ -155,165 +162,26 @@ const Navbar: FunctionComponent = () => {
 										onMouseLeave={handleSJLeave}
 										className="relative shrink-0"
 									>
-										<DropdownMenu
-											open={isHoveringSJ}
-											modal={false}
-										>
-											<DropdownMenuTrigger asChild>
-												<button
-													className="
-                            px-2.5 xl:px-3 py-1.5 rounded-full whitespace-nowrap
-                            text-white/70 hover:text-white hover:bg-white/5
-                            flex items-center gap-1 text-[13px] xl:text-[14px] font-semibold
-                            transition-colors
-                          "
-												>
-													SJ
-													<ChevronDown
-														size={14}
-														className={`transition-transform ${
-															isHoveringSJ
-																? "rotate-180"
-																: ""
-														}`}
-													/>
-												</button>
-											</DropdownMenuTrigger>
-
-											<DropdownMenuContent
-												align="center"
-												className="
-                          mt-2 w-56 rounded-2xl
-                          bg-[#050505]/95 text-white
-                          border border-white/15
-                          shadow-[0_20px_45px_rgba(0,0,0,0.9)]
-                          backdrop-blur-xl
-                        "
-											>
-												<DropdownMenuLabel className="text-xs text-white/60">
-													Startup Junction
-												</DropdownMenuLabel>
-												<DropdownMenuSeparator className="bg-white/15" />
-
-												{sjCities.map((city) => (
-													<DropdownMenuItem
-														key={city}
-														className="cursor-pointer text-[#4FA3E3] hover:text-white hover:bg-white/10 transition-colors"
-													>
-														<Link
-															href={`/SJ/${city}`}
-															className="flex w-full items-center justify-between text-sm"
-														>
-															<span className="font-medium text-[#4FA3E3] group-hover:text-white transition-colors">
-																SJ -{" "}
-																{city
-																	.charAt(0)
-																	.toUpperCase() +
-																	city.slice(
-																		1,
-																	)}
-															</span>
-															<ChevronDown
-																size={13}
-																className="rotate-[-90deg] text-[#4FA3E3]/60"
-															/>
-														</Link>
-													</DropdownMenuItem>
-												))}
-											</DropdownMenuContent>
-										</DropdownMenu>
+										{menusReady ? <SJMenu cities={sjCities} open={isHoveringSJ} onOpenChange={setIsHoveringSJ} /> : <SJStatic />}
 									</li>
 								</ul>
 
 								{/* Right: Auth + Pass */}
 								<div className="flex items-center gap-3">
 									{isAuthenticated ? (
-										<DropdownMenu>
-											<DropdownMenuTrigger asChild>
-												<button className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/15 border border-white/15 text-white text-[13px] font-medium transition-all">
-													{user?.image ? (
-														<Image
-															unoptimized
-															src={user.image}
-															alt={user.name || "User"}
-															width={22}
-															height={22}
-															className="rounded-full"
-														/>
-													) : (
-														<UserIcon size={14} className="text-[#F86531]" />
-													)}
-													<span className="max-w-[85px] truncate">
-														{user?.name?.split(" ")[0] || "Account"}
-													</span>
-													<ChevronDown size={13} className="text-white/60" />
-												</button>
-											</DropdownMenuTrigger>
-
-											<DropdownMenuContent
-												align="end"
-												className="
-													mt-2 w-56 rounded-2xl
-													bg-[#050505]/95 text-white
-													border border-white/15
-													shadow-[0_20px_45px_rgba(0,0,0,0.9)]
-													backdrop-blur-xl p-1
-												"
-											>
-												<DropdownMenuLabel className="text-xs text-white/60 px-3 py-2 truncate">
-													{user?.email}
-												</DropdownMenuLabel>
-												<DropdownMenuSeparator className="bg-white/15" />
-
-												<DropdownMenuItem asChild className="cursor-pointer rounded-xl hover:bg-white/10">
-													<Link
-														href="/profile"
-														className="flex items-center gap-2 w-full px-3 py-2 text-sm"
-													>
-														<UserCheck size={14} className="text-[#F86531]" />
-														My Details
-													</Link>
-												</DropdownMenuItem>
-
-												<DropdownMenuItem asChild className="cursor-pointer rounded-xl hover:bg-white/10">
-													<Link
-														href="/events"
-														className="flex items-center gap-2 w-full px-3 py-2 text-sm"
-													>
-														<Sparkles size={14} className="text-[#C42F35]" />
-														Events
-													</Link>
-												</DropdownMenuItem>
-
-												<DropdownMenuSeparator className="bg-white/15" />
-
-												<DropdownMenuItem
-													onClick={() => logout()}
-													className="cursor-pointer rounded-xl text-red-400 hover:text-red-300 hover:bg-red-500/10 flex items-center gap-2 px-3 py-2 text-sm"
-												>
-													<LogOut size={14} />
-													Sign Out
-												</DropdownMenuItem>
-											</DropdownMenuContent>
-										</DropdownMenu>
+										<AccountMenu user={user} logout={logout} />
 									) : (
-										<Button
+										<button
+											type="button"
 											onClick={() => login()}
-											className="
-												rounded-full text-[13px] font-semibold text-white
-												px-3.5 py-1.5 h-auto
-												bg-white/10 hover:bg-white/20
-												border border-white/20
-												transition-all duration-200
-												flex items-center gap-1.5
-											"
+											className="justify-center whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#13324F] focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 rounded-full text-[13px] font-semibold text-white px-3.5 py-1.5 h-auto bg-white/10 hover:bg-white/20 border border-white/20 transition-all duration-200 flex items-center gap-1.5"
 										>
 											<LogIn size={14} />
 											Login
-										</Button>
+										</button>
 									)}
 
-									<Link
+									<HoverLink
 										href="/payment?type=esummit"
 										className="group inline-flex h-10 items-center gap-2.5 rounded-full bg-[#F5EFE6] pl-4 pr-1.5 text-[14px] font-bold text-[#07111D] shadow-[0_10px_24px_-12px_rgba(248,101,49,0.9)] transition-[background-color,box-shadow] duration-300 hover:bg-white hover:shadow-[0_14px_30px_-12px_rgba(248,101,49,1)]"
 									>
@@ -323,21 +191,15 @@ const Navbar: FunctionComponent = () => {
 												<path d="M4 10h11m0 0-4.5-4.5M15 10l-4.5 4.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
 											</svg>
 										</span>
-									</Link>
+									</HoverLink>
 								</div>
 							</div>
 
 							{/* ========== MOBILE NAV TRIGGER (RIGHT) ========== */}
 							<div className="flex lg:hidden items-center gap-2">
-								<Button
-									variant="outline"
-									className="
-                    bg-transparent border-2 border-white/30 text-white
-                      hover:bg-white/20
-                      rounded-full h-14 w-14 p-0
-                    flex items-center justify-center
-                    mr-4 sm:mr-6
-                    "
+								<button
+									type="button"
+									className="whitespace-nowrap text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#13324F] focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 hover:text-white bg-transparent border-2 border-white/30 text-white hover:bg-white/20 rounded-full h-14 w-14 p-0 flex items-center justify-center mr-4 sm:mr-6"
 									onClick={() =>
 										setIsMobileMenuOpen((prev) => !prev)
 									}
@@ -352,7 +214,7 @@ const Navbar: FunctionComponent = () => {
 									) : (
 										<Menu className="h-6 w-6" />
 									)}
-								</Button>
+								</button>
 							</div>
 						</div>
 					</div>
@@ -365,7 +227,7 @@ const Navbar: FunctionComponent = () => {
           fixed inset-0 z-[9998]
           lg:hidden
           transition-all duration-300 ease-out
-          ${isMobileMenuOpen ? "pointer-events-auto" : "pointer-events-none"}
+          ${isMobileMenuOpen ? "pointer-events-auto visible" : "pointer-events-none invisible"}
         `}
 			>
 				{/* Dim background */}
@@ -408,7 +270,7 @@ const Navbar: FunctionComponent = () => {
 								const isActive = pathname === item.link;
 								return (
 									<li key={item.link}>
-										<Link
+										<HoverLink
 											href={item.link}
 											onClick={closeMobileMenu}
 											className={`
@@ -428,7 +290,7 @@ const Navbar: FunctionComponent = () => {
 											</span>
 											{/* tiny gradient pill accent */}
 											<span className="h-[2px] w-8 rounded-full bg-gradient-to-r from-[#F86531] via-[#C42F35] to-[#13324F] opacity-70" />
-										</Link>
+										</HoverLink>
 									</li>
 								);
 							})}
@@ -441,7 +303,7 @@ const Navbar: FunctionComponent = () => {
 							</p>
 							<div className="flex flex-col gap-1">
 								{sjCities.map((city) => (
-									<Link
+									<HoverLink
 										key={city}
 										href={`/SJ/${city}`}
 										onClick={closeMobileMenu}
@@ -460,7 +322,7 @@ const Navbar: FunctionComponent = () => {
 											size={14}
 											className="rotate-[-90deg] text-white/40"
 										/>
-									</Link>
+									</HoverLink>
 								))}
 							</div>
 						</div>
@@ -469,7 +331,7 @@ const Navbar: FunctionComponent = () => {
 						<div className="pt-2">
 							{isAuthenticated ? (
 								<div className="flex flex-col gap-2">
-									<Link
+									<HoverLink
 										href="/profile"
 										onClick={closeMobileMenu}
 										className="w-full flex items-center justify-between py-2.5 px-4 rounded-xl bg-white/10 border border-white/15 text-white text-sm"
@@ -479,7 +341,7 @@ const Navbar: FunctionComponent = () => {
 											My Details
 										</span>
 										<ChevronDown size={14} className="rotate-[-90deg] text-white/40" />
-									</Link>
+									</HoverLink>
 									<button
 										onClick={() => {
 											closeMobileMenu();
@@ -492,28 +354,29 @@ const Navbar: FunctionComponent = () => {
 									</button>
 								</div>
 							) : (
-								<Button
+								<button
+									type="button"
 									onClick={() => {
 										closeMobileMenu();
 										login();
 									}}
-									className="w-full rounded-full font-semibold text-white py-2.5 text-[14px] bg-white/10 border border-white/20 hover:bg-white/20 flex items-center justify-center gap-2"
+									className="whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#13324F] focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 h-10 px-4 w-full rounded-full font-semibold text-white py-2.5 text-[14px] bg-white/10 border border-white/20 hover:bg-white/20 flex items-center justify-center gap-2"
 								>
 									<LogIn size={16} />
 									Login with Google
-								</Button>
+								</button>
 							)}
 						</div>
 
 						{/* Pass / Register button */}
 						<div className="pt-2">
-							<Link
+							<HoverLink
 								href="/payment?type=esummit"
 								onClick={closeMobileMenu}
 								className="flex h-12 w-full items-center justify-center rounded-full bg-[#F5EFE6] text-[15px] font-bold text-[#07111D] shadow-[0_12px_28px_-12px_rgba(248,101,49,0.9)] transition-colors duration-300 hover:bg-white"
 							>
 								Get Summit Pass
-							</Link>
+							</HoverLink>
 						</div>
 					</nav>
 				</div>

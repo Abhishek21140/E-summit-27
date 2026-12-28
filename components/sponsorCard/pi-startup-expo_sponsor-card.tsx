@@ -1,43 +1,7 @@
-"use client";
-
 import React from "react";
-import Image from "next/image";
+import Image from "@/components/ui/Pic";
 import styles from "./sponsor_card.module.css";
-import SvgDefs from "./svg_defs";
 
-import inflection from "../../public/carousel/Inflection-removebg-preview.png";
-import hundred from "../../public/carousel/100x-removebg-preview.png";
-import antler from "../../public/carousel/Antler-removebg-preview.png";
-import axilor from "../../public/carousel/axilor-removebg-preview.png";
-import faad from "../../public/carousel/faad-removebg-preview.png";
-import fibonacci from "../../public/carousel/FibbonacciX-removebg-preview.png";
-import fluid from "../../public/carousel/fluidventures-removebg-preview.png";
-import forty from "../../public/carousel/FortyTwo.Vc-removebg-preview.png";
-import kae from "../../public/carousel/kae-removebg-preview.png";
-import launch from "../../public/carousel/LaunchX-removebg-preview.png";
-import lets from "../../public/carousel/LetsVenture-removebg-preview.png";
-import pedal from "../../public/carousel/PedalStart-removebg-preview.png";
-import sooni from "../../public/carousel/Soonicorn-removebg-preview.png";
-import west from "../../public/carousel/westbridge-removebg-preview.png";
-import xscale from "../../public/carousel/Xscale-removebg-preview.png";
-import yours from "../../public/carousel/Yournest.png";
-import gs from "../../public/carousel/growth.png";
-import aws from "../../public/carousel/aws-removebg-preview.png";
-import amul from "../../public/carousel/amul-removebg-preview.png";
-import digital from "../../public/carousel/digitalocean.png";
-import zee from "../../public/carousel/zee-removebg-preview.png";
-import unstop from "../../public/carousel/unstop-removebg-preview.png";
-import jag from "../../public/carousel/jaguar.png";
-import micro from "../../public/carousel/microsoft-removebg-preview.png";
-import redbus from "../../public/carousel/redbus-removebg-preview.png";
-import un from "../../public/carousel/unacademy.png";
-import zoho from "../../public/carousel/zoho.png";
-import fresh from "../../public/carousel/freshworks.png";
-import icici from "../../public/carousel/icici-removebg-preview.png";
-import bob from "../../public/carousel/bob.png";
-import se from "../../public/carousel/safe.png";
-import gfg from "../../public/carousel/gfg.png";
-import go from "../../public/carousel/grabon.png";
 
 const SPONSORS = [
   "/startupexpo/inflection.png.jpeg",
@@ -77,6 +41,8 @@ const MarqueeGroup: React.FC<MarqueeGroupProps> = ({
         alt="Sponsor Logo"
         height={140}
         width={200}
+        widths={[192, 384]}
+        sizes="200px"
         className={styles.cardh}
       />
     ))}
@@ -102,7 +68,6 @@ const MarqueeComponentPi = () => {
       </h2>
 
       <div className={styles.wrapper}>
-        <SvgDefs />
 
         <div className={styles.marquee}>
   <MarqueeGroup className={styles.reverse} />
