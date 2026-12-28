@@ -105,7 +105,7 @@ export function ClientLayout({ children }: { children: React.ReactNode }) {
 					<ScrollTicket />
 
 					<Navbar />
-					<main className="flex-1 relative z-10">{children}</main>
+					<main className="flex-1 relative">{children}</main>
 					<Footer />
 					<LazyToaster />
 				</Providers>
