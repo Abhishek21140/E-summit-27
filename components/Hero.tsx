@@ -7,7 +7,7 @@ import React, {
   useState,
 } from "react";
 import Image from "next/image";
-import Logo from "@/public/logos/esummit27.png";
+import Logo from "@/public/brand/esummit27-logo-1142.webp";
 import { motion, useScroll, useTransform } from "framer-motion";
 import Link from "next/link";
 import { ToastContainer } from "react-toastify";
@@ -40,7 +40,6 @@ const FIRST_FRAME = "/images/phoenix-intro-first.jpg";
 const mediaFit = "object-cover object-[72%_center] lg:object-center";
 
 const Hero: FunctionComponent = () => {
-  const [isSmallScreen, setIsSmallScreen] = useState(false);
   const [introStage, setIntroStage] = useState<"ready" | "playing" | "settling" | "revealing" | "complete">(
     () => (introPlayed ? "complete" : "ready"),
   );
@@ -48,7 +47,6 @@ const Hero: FunctionComponent = () => {
   const startTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const audioRef = useRef<HTMLAudioElement>(null);
-  const audioStarted = useRef(false);
 
   const { scrollYProgress } = useScroll();
   const scale = useTransform(scrollYProgress, [0, 0.3], [1, 0.8]);
@@ -72,18 +70,9 @@ const Hero: FunctionComponent = () => {
     const audio = audioRef.current;
     if (audio) {
       audio.currentTime = 0;
-      audioStarted.current = true;
       void audio.play().then(() => setSoundBlocked(false)).catch(() => setSoundBlocked(true));
     }
   }, [finishIntro, introStage]);
-
-  // Screen size
-  useEffect(() => {
-    const handleResize = () => setIsSmallScreen(window.innerWidth < 640);
-    handleResize();
-    window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
-  }, []);
 
   // Decide whether to play the intro at all
   useEffect(() => {
@@ -360,10 +349,10 @@ const Hero: FunctionComponent = () => {
             <Image
               unoptimized
               src={Logo}
-              width={isSmallScreen ? 300 : 440}
-              height={isSmallScreen ? 300 : 440}
+              width={1142}
+              height={434}
               alt="E-Summit'27 Logo"
-              className="relative z-10 drop-shadow-2xl transition-transform duration-500 hover:scale-105"
+              className="relative z-10 h-auto w-[min(82vw,44rem)] drop-shadow-2xl transition-transform duration-500 hover:scale-105"
             />
           </motion.div>
 
